@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Пряма трансляція футболу</title>
+<style>
+  :root{--accent:#1DA1F2;--bg:#041020;--glass:rgba(255,255,255,0.06)}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+  body{
+    background: radial-gradient(ellipse at bottom, rgba(5,20,30,1), rgba(2,6,10,1));
+    color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;
+  }
+  .card{
+    width:100%;max-width:420px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+    border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(2,6,10,0.6);backdrop-filter: blur(6px);
+    position:relative;overflow:hidden;
+  }
+  .hero{
+    height:160px;border-radius:12px;background:
+      linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.6)),
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><rect width="100%" height="100%" fill="%23020b12"/><g fill="%23ffffff" opacity="0.06"><circle cx="80" cy="120" r="90"/><circle cx="260" cy="60" r="70"/><circle cx="500" cy="110" r="110"/></g></svg>') center/cover no-repeat;
+    display:flex;align-items:flex-end;padding:18px;color:#fff;
+  }
+  h1{font-size:22px;margin:10px 0 4px;letter-spacing:0.6px}
+  p.lead{margin:0;color:#cfe8ffb8}
+  .btn{
+    display:inline-block;margin-top:18px;padding:12px 18px;background:var(--accent);color:#fff;text-decoration:none;border-radius:12px;
+    font-weight:600;box-shadow:0 6px 18px rgba(29,161,242,0.18);
+  }
+  .info{margin-top:18px;font-size:13px;color:#b9d8ff99}
+  .counter{display:flex;gap:8px;justify-content:center;margin-top:16px}
+  .digit{background:var(--glass);padding:10px 12px;border-radius:8px;font-family:monospace;font-weight:700}
+  footer{margin-top:18px;font-size:12px;color:#7fa8d6a6;text-align:center}
+  .small-note{font-size:12px;color:#9ec3ff8a;margin-top:10px}
+  @media (max-width:420px){
+    .card{padding:18px}
+    .hero{height:130px}
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <div class="hero" aria-hidden="true">
+      <div>
+        <!-- optional small badge -->
+      </div>
+    </div>
+
+    <h1 id="title">Пряма трансляція футболу</h1>
+    <p class="lead" id="subtitle">Приєднуйся до нашого Telegram-каналу, щоб дивитися матч наживо!</p>
+
+    <!-- BUTTON: embedded user link -->
+    <div style="text-align:center">
+      <a id="tg-button" class="btn" href="https://t.me/+k9tbeOi-ePVjZGJi" target="_blank" rel="noopener">Перейти в Telegram</a>
+    </div>
+
+    <div class="info" id="info-text">Безкоштовно. Приймаємо лише перші 100 учасників за посиланням.</div>
+
+    <div class="counter" aria-hidden="true">
+      <div class="digit" id="d1">0</div>
+      <div class="digit" id="d2">0</div>
+      <div class="digit" id="d3">:</div>
+      <div class="digit" id="d4">0</div>
+      <div class="digit" id="d5">0</div>
+    </div>
+
+    <div class="small-note">На сайті: <strong id="visitors">414</strong> людей</div>
+
+    <footer>© 2025 Твоя сторінка. Всі права захищені.</footer>
+  </div>
+
+<script>
+(function(){
+  function pad(n){return String(n).padStart(2,'0')}
+  var secs = 0;
+  var d1=document.getElementById('d1'), d2=document.getElementById('d2'), d4=document.getElementById('d4'), d5=document.getElementById('d5');
+  setInterval(function(){
+    secs = (secs + 1) % 3600;
+    var mm = Math.floor(secs/60), ss = secs%60;
+    d1.textContent = pad(Math.floor(mm/10));
+    d2.textContent = pad(mm).slice(-2);
+    d4.textContent = pad(Math.floor(ss/10));
+    d5.textContent = pad(ss).slice(-2);
+  },1000);
+})();
+</script>
+
+</body>
+</html>
